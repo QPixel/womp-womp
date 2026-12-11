@@ -1,14 +1,9 @@
+import { invalidateDashboardCache } from "$lib/db/dashboard";
 import { getDB } from "$lib/db/drizzle";
 import { Womps } from "$lib/db/schema";
 import { compareAsc } from "date-fns";
 import { sql, eq } from "drizzle-orm";
 import type { RequestHandler } from "./$types";
-
-async function resolveUsernameFromId(id: number, kv: KVNamespace) {
-    // resolve the async promise inline
-    const username = await kv.get<string>(`user:${id}`);
-    return username ? username : "Unknown";
-}
 
 export const POST: RequestHandler = async ({ platform, cookies }) => {
     if (
@@ -108,12 +103,13 @@ export const POST: RequestHandler = async ({ platform, cookies }) => {
 
     const [data, total] = batchResponse;
 
-    if (!data || !total) {
+    if (!data?.[0] || !total?.[0]) {
         return new Response("Failed to update counter", { status: 500 });
     }
 
-    const resolved_username = await resolveUsernameFromId(data[0].updated_by, kv);
-    cookies.set("resolved_username", resolved_username, {
+    await invalidateDashboardCache(kv);
+
+    cookies.set("resolved_username", username, {
         path: "/",
     });
     return new Response(
@@ -121,7 +117,7 @@ export const POST: RequestHandler = async ({ platform, cookies }) => {
             last_updated: data[0].last_updated.toISOString(),
             updated_by: data[0].updated_by,
             total: total[0].total,
-            resolved_username,
+            resolved_username: username,
             current_quarter: currentQuarter,
         }),
         { status: 201 },
