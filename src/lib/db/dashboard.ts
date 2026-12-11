@@ -56,7 +56,10 @@ function compareLeaderboardEntries(a: LeaderboardEntry, b: LeaderboardEntry): nu
 	return 0;
 }
 
-async function resolveUsernames(ids: Iterable<number>, kv: KVNamespace): Promise<Map<number, string>> {
+async function resolveUsernames(
+	ids: Iterable<number>,
+	kv: KVNamespace
+): Promise<Map<number, string>> {
 	const uniqueIds = Array.from(new Set(ids));
 	const entries = await Promise.all(
 		uniqueIds.map(async (id) => {

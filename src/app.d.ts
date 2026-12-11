@@ -2,7 +2,6 @@
 // for information about these interfaces
 declare global {
 	namespace App {
-
 		// interface Error {}
 		// interface Locals {}
 		// interface PageData {}
@@ -16,8 +15,6 @@ declare global {
 	}
 }
 
-export type ENV = NonNullable<App.Platform["env"]>;
+export type ENV = NonNullable<App.Platform['env']>;
 
-export {
-
-};
+export {};
