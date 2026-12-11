@@ -15,9 +15,11 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"wrangler": "wrangler",
-		"seed:db": "wrangler d1 local-test-db --local --file=./seed.sql"
+		"types": "mkdir -p .cloudflare/types && wrangler types --include-runtime=false .cloudflare/types/worker-configuration.d.ts",
+		"seed:db": "wrangler d1 execute WOMP_DB --local --persist-to ./cloudflare-dev --file=./seed.sql && wrangler d1 migrations apply WOMP_DB --local --persist-to ./cloudflare-dev"
 	},
 	"devDependencies": {
+		"@cloudflare/workers-types": "^5.20261208.1",
 		"@sveltejs/adapter-auto": "^8.0.0",
 		"@sveltejs/adapter-cloudflare": "^8.0.0",
 		"@sveltejs/kit": "^3.0.0",
@@ -39,7 +41,8 @@
 		"tailwindcss": "^3.4.19",
 		"tslib": "^2.9.1",
 		"typescript": "^6.0.0",
-		"vite": "^8.4.0"
+		"vite": "^8.4.0",
+		"wrangler": "^4.173.1"
 	},
 	"type": "module",
 	"dependencies": {

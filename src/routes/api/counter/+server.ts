@@ -4,8 +4,9 @@ import { Womps } from '#lib/db/schema.ts';
 import { compareAsc } from 'date-fns';
 import { sql, eq } from 'drizzle-orm';
 import type { RequestHandler } from './$types';
+import { env } from 'cloudflare:workers';
 
-export const POST: RequestHandler = async ({ platform, cookies }) => {
+export const POST: RequestHandler = async ({ cookies }) => {
 	if (!cookies.get('id') || !cookies.get('resetAt') || !cookies.get('triedToIncrement')) {
 		return new Response('You must have permission to change the counter!', {
 			status: 401
@@ -16,11 +17,9 @@ export const POST: RequestHandler = async ({ platform, cookies }) => {
 	if (Number.isNaN(parseInt(cookies.get('id')!)))
 		return new Response('Invalid user id', { status: 400 });
 
-	const env = platform?.env;
+	const kv = env.WOMP_KV;
 
-	const kv = env?.WOMP_KV;
-
-	if (!kv) {
+	if (!kv || !env.WOMP_DB) {
 		throw new Error('Missing env');
 	}
 

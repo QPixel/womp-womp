@@ -13,7 +13,7 @@ export default defineConfig({
 			adapter: adapter({
 				// See below for an explanation of these options
 				routes: { include: ['/*'], exclude: ['<all>'] },
-				platformProxy: { persist: { path: './your-custom-path' } }
+				platformProxy: { persist: { path: './cloudflare-dev/v3' } }
 			})
 		})
 	]
