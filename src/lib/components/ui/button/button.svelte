@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cn } from "$lib/utils.js";
+  import { cn } from "#lib/utils.js";
   import { Button as ButtonPrimitive } from "bits-ui";
   import { buttonVariants } from "./index.js";
   import type { Events, Props } from "./index.js";

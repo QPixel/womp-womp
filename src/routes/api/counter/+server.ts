@@ -1,6 +1,6 @@
-import { invalidateDashboardCache } from '$lib/db/dashboard';
-import { getDB } from '$lib/db/drizzle';
-import { Womps } from '$lib/db/schema';
+import { invalidateDashboardCache } from '#lib/db/dashboard.ts';
+import { getDB } from '#lib/db/drizzle.ts';
+import { Womps } from '#lib/db/schema.ts';
 import { compareAsc } from 'date-fns';
 import { sql, eq } from 'drizzle-orm';
 import type { RequestHandler } from './$types';

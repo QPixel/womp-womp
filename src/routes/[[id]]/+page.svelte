@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import Counter from '$lib/components/counter.svelte';
-	import Leaderboard from '$lib/components/leaderboard.svelte';
-	import { Card, CardContent, CardTitle, CardHeader } from '$lib/components/ui/card';
+	import Counter from '#lib/components/counter.svelte';
+	import Leaderboard from '#lib/components/leaderboard.svelte';
+	import { Card, CardContent, CardTitle, CardHeader } from '#lib/components/ui/card/index.ts';
 
 	export let data: PageData;
 </script>

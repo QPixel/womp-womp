@@ -50,5 +50,9 @@
 		"lucide-svelte": "^0.372.0",
 		"tailwind-merge": "^2.6.2",
 		"tailwind-variants": "^0.2.1"
+	},
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
 	}
 }

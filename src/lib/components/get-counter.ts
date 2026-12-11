@@ -1,4 +1,4 @@
-import type { CounterData } from '$lib/db/counter';
+import type { CounterData } from '#lib/db/counter.ts';
 import { writable } from 'svelte/store';
 
 function getCounter() {

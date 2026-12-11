@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import { format } from 'date-fns';
-	import type { CounterData } from '$lib/db/counter';
+	import type { CounterData } from '#lib/db/counter.ts';
 	import { counter_store } from './get-counter';
 	import { leaderboard_store } from './get-leaderboard';
 

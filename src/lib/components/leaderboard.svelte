@@ -1,10 +1,10 @@
 <script lang="ts">
-	import * as Tabs from '$lib/components/ui/tabs';
-	import type { LeaderboardData } from '$lib/db/leaderboard';
+	import * as Tabs from '#lib/components/ui/tabs/index.ts';
+	import type { LeaderboardData } from '#lib/db/leaderboard.ts';
 	import { ArrowUpIcon, InfoIcon } from 'lucide-svelte';
 	import { leaderboard_store } from './get-leaderboard';
 
-	import { Alert, AlertDescription, AlertTitle } from '$lib/components/ui/alert';
+	import { Alert, AlertDescription, AlertTitle } from '#lib/components/ui/alert/index.ts';
 
 	export let leaderboardData: LeaderboardData;
 	export let leaderboardQuarters: string[];

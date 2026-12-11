@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { getDashboardData } from '$lib/db/dashboard';
+import { getDashboardData } from '#lib/db/dashboard.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ platform, params }) => {

@@ -1,4 +1,4 @@
-import type { LeaderboardData } from '$lib/db/leaderboard';
+import type { LeaderboardData } from '#lib/db/leaderboard.ts';
 import { writable } from 'svelte/store';
 
 function getLeaderboard() {
