@@ -1,3 +1,4 @@
+import { redirect } from '@sveltejs/kit';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ request, cookies }) => {
@@ -31,7 +32,7 @@ export const load: LayoutServerLoad = async ({ request, cookies }) => {
 		cookies.set('resetAt', new Date(new Date().getTime() + 1000 * 60 * 60 * 24).toISOString(), {
 			path: '/'
 		});
-		return redirect('/');
+		redirect(302, '/');
 	}
 	return {};
 };
